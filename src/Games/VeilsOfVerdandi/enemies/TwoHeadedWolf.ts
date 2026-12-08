@@ -36,7 +36,7 @@ export function Twoheadedwolf() {
                 game.playState = null;
             }
         },
-        mediaEvents: Constants.enemyDelay
+        cues: Constants.enemyDelay
     });
 }
 

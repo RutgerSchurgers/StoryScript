@@ -11,7 +11,7 @@ import {MagicRing} from "./items/MagicRing";
 export const damageSpecial = async (game: IGame, enemy: IEnemy, character: Character, property: string, checkDifficulty?: number): Promise<void> => {
     if (!checkDifficulty || !check(game, checkDifficulty)) {
         character[property] = true;
-        await game.commands.playMediaEffect('special', enemy);
+        await game.commands.cue('special', enemy);
         game.logToCombatLog(`${character.name} is ${property} by the ${enemy.name}\`s attack!`)
     }
 };
@@ -266,20 +266,19 @@ async function executeCharacterTurn(game: IGame, turn: ICombatTurn) {
             }
 
             await game.commands.cue('attack', item, turn.target);
-            //await game.commands.playMediaEffect('attack', item);
 
             if (totalDamage + (specialDamage?.extraDamage ?? 0) <= 0) {
-                await game.commands.playMediaEffect('miss', item);
+                await game.commands.cue('miss', item);
                 game.logToCombatLog(`${turn.character.name} misses ${turn.target.name}!`);
                 continue;
             }
 
             turn.target.currentHitpoints = Math.max(0, turn.target.currentHitpoints - totalDamage);
-            await game.commands.playMediaEffect('hit', item, turn.target);
+            await game.commands.cue('hit', item, turn.target);
             game.logToCombatLog(`${turn.character.name} does ${totalDamage} damage to ${turn.target.name}!`);
 
             if (specialDamage?.text) {
-                await game.commands.playMediaEffect('special', item, turn.target);
+                await game.commands.cue('special', item, turn.target);
                 game.logToCombatLog(specialDamage.text);
             }
         }
@@ -319,7 +318,7 @@ async function executeEnemyTurn(game: IGame, combatSetup: ICombatSetup, enemy: I
             const avoidedDamage = Math.ceil(totalDamage * parseFloat(special.power));
             totalDamage = totalDamage - avoidedDamage;
             special.selectable = false;
-            await game.commands.playMediaEffect('use', special, character);
+            await game.commands.cue('use', special, character);
             game.logToCombatLog(`${character.name} dodges ${avoidedDamage} damage!`);
         }
     }

@@ -15,6 +15,6 @@ export function ShortBow() {
         ranged: true,
         attackText: '{0} shoots the Short Bow',
         itemClass: [ClassType.Rogue],
-        mediaEvents: Constants.itemDelay
+        cues: Constants.itemDelay
     });
 }

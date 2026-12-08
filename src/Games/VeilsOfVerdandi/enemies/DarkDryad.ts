@@ -22,7 +22,7 @@ export function DarkDryad() {
                 ]
             }
         ],
-        mediaEvents: {
+        cues: {
             'attack': {
                 sound: 'SoundEffects/dark_dryad_attack.mp3'
             },

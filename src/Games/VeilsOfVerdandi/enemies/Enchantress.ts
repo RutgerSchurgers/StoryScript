@@ -38,6 +38,6 @@ export function Enchantress() {
                 game.currentLocation.descriptionSelector = 'after';
             });
         },
-        mediaEvents: Constants.enemyDelay
+        cues: Constants.enemyDelay
     });
 }

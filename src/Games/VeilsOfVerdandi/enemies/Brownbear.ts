@@ -19,7 +19,7 @@ export function Brownbear() {
                 ]
             }
         ],
-        mediaEvents: {
+        cues: {
             'attack': {
                 sound: 'SoundEffects/bear_attack.mp3'
             },

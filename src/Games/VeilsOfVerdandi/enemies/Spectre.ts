@@ -22,7 +22,7 @@ export function Spectre() {
                 ]
             }
         ],
-        mediaEvents: {
+        cues: {
             'attack': {
                 sound: 'SoundEffects/spectre_attack.mp3'
             },

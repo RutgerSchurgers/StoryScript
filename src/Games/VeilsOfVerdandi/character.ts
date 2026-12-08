@@ -4,7 +4,7 @@ import {CharacterClass} from './characterClass';
 
 export class Character implements ICharacter {
     name: string = '';
-    portraitFileName?: string = '';
+    picture?: string;
     hitpoints: number = 0;
     currentHitpoints: number = 0;
 

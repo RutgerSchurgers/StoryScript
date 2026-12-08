@@ -23,7 +23,7 @@ export function GhostBandit() {
                 ]
             }  
         ],
-        mediaEvents: Constants.enemyDelay,
+        cues: Constants.enemyDelay,
 		activeNight: true
 	});
 }

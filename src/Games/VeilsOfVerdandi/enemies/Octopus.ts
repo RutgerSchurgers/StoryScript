@@ -33,7 +33,7 @@ export function Octopus() {
                     [ClassType.Rogue, [5, 6]]]
             }
         ],
-        mediaEvents: Constants.enemyDelay,
+        cues: Constants.enemyDelay,
         activeDay: false,
         activeNight: false,
         onDefeat: (game: IGame) => {

@@ -35,6 +35,10 @@ textarea {
     font-family: Papyrus;
 }
 
+.modal-dialog {
+    max-width: 60%;
+}
+
 .name-input {
     margin: 0 20px;
 }
@@ -129,7 +133,7 @@ blockquote {
 
 .participant {
     border: 2px solid white;
-    padding-top: 5px;
+    padding: 5px 0;
     margin-bottom: 5px;
 }
 

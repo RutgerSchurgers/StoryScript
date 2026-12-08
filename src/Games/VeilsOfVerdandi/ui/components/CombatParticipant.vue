@@ -1,6 +1,6 @@
 <template>
   <div class="participant" :class="{ 'targeted': (<any>rules.combat).isTargeted(game, participant) !== '', 'single-column': !participant.picture }" :title="(<any>rules.combat).isTargeted(game, participant)">
-    <div :class="{ 'participant-data': participant.picture }">
+    <div>
       <h4>{{ participant.name }}</h4>
       <p :class="healthClass">
         {{ texts.format(hitPointText, [participant.currentHitpoints?.toString(), participant.hitpoints.toString()]) }}

@@ -36,6 +36,6 @@ export function PowerAttack1() {
         unequip(character: ICharacter, item: IItem, game: IGame): boolean {
             return false;
         },
-        mediaEvents: Constants.itemDelay
+        cues: Constants.itemDelay
     });
 }

@@ -23,7 +23,6 @@ export class CharacterClass {
         this.hitpoints = hitpoints;
         this.inventory = inventory;
         this.combatSpecial = combatSpecial;
-        
     }
 
     public name: ClassType;

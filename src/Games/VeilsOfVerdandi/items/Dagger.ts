@@ -20,6 +20,6 @@ export function Dagger() {
         groupName: 'Double Daggers',
         groupTypes: [SilverDagger],
         maxSize: 2,
-        mediaEvents: Constants.itemDelay
+        cues: Constants.itemDelay
     });
 }

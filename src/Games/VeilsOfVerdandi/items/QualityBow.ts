@@ -15,6 +15,6 @@ export function QualityBow() {
         ranged: true,
         attackText: '{0} shoots the Quality Bow',
         itemClass: [ClassType.Rogue],
-        mediaEvents: Constants.itemDelay
+        cues: Constants.itemDelay
     });
 }

@@ -24,7 +24,7 @@ export function MagicShield() {
             game.logToCombatLog(`${character.name} casts Magic Shield on ${target.name}.`);
             target.spellDefence = 2;
         },
-        mediaEvents: {
+        cues: {
             use: {
                 sound: 'SoundEffects/magic_shield.mp3'
             }

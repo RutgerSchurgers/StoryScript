@@ -24,6 +24,6 @@ export function SilverDagger() {
         groupName: 'Double Silver Daggers',
         groupTypes: [Dagger],
         maxSize: 2,
-        mediaEvents: Constants.itemDelay
+        cues: Constants.itemDelay
     });
 }

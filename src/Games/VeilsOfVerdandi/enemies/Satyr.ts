@@ -20,6 +20,6 @@ export function Satyr() {
 				],
 			}
 		],
-		mediaEvents: Constants.enemyDelay
+		cues: Constants.enemyDelay
 	});
 }

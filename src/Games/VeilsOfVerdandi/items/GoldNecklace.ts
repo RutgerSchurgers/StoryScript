@@ -25,6 +25,6 @@ export function GoldNecklace() {
             game.logToCombatLog(`${character.name} uses the Golden Necklace to heal ${target.name}.`);
             heal(target, 3);
         },
-        mediaEvents: Constants.itemDelay
+        cues: Constants.itemDelay
     });
 }

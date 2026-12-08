@@ -25,6 +25,6 @@ export function ForceField() {
             game.logToCombatLog(`${character.name} casts Force Field on ${target.name}.`);
             target.defenseBonus = 1;
         },
-        mediaEvents: Constants.itemDelay
+        cues: Constants.itemDelay
     });
 }

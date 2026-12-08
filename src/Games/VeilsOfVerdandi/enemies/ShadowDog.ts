@@ -22,7 +22,7 @@ export function ShadowDog() {
                     [ClassType.Rogue, [5, 6]]
                 ],
             }],
-        mediaEvents: Constants.enemyDelay,
+        cues: Constants.enemyDelay,
         activeNight: true
     });
 }
