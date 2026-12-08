@@ -16,12 +16,13 @@ export function Wolf() {
                 [ClassType.Rogue, [4,5,6]]
             ],
         }],
-        mediaEvents: {
+        cues: {
             'attack': {
                 sound: 'SoundEffects/wolf_attack.mp3'
             },
             'defeat': {
-                sound: 'SoundEffects/wolf_defeat.mp3'
+                sound: 'SoundEffects/wolf_defeat.mp3',
+                image: 'enemies/wolf_defeated.png'
             }
         },
         activeDay: true

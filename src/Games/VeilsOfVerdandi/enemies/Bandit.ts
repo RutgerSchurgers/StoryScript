@@ -19,8 +19,15 @@ export function Bandit() {
                 ],
             }
         ],
-        mediaEvents: {
+        cues: {
             'attack': {
+                animation: {
+                    sheet: 'enemies/bandit_attack.png',
+                    height: 192,
+                    width: 192,
+                    steps: 13,
+                    iterations: 1
+                },
                 sound: 'SoundEffects/bandit_attack.mp3'
             },
             'defeat': {

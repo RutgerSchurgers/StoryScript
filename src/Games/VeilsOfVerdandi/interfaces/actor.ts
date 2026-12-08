@@ -1,9 +1,9 @@
 import {IEnemy, IEnemyAttack} from "./enemy";
 import {Character} from "../character";
-import {ICombatParticipant} from "storyScript";
+import {IActor as StoryScriptActor} from "storyScript";
 import {IEffect} from "./effect";
 
-export interface CombatParticipant extends ICombatParticipant {
+export interface IActor extends StoryScriptActor {
     participant: IEnemy | Character;
     attack?: IEnemyAttack;
     attackIndex?: number;

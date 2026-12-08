@@ -25,6 +25,20 @@ export function Fireball() {
             game.logToCombatLog(`${character.name} casts Fireball.`);
             game.logToCombatLog(`${character.name} does ${damage} damage to ${target.name}!`);
         },
-        mediaEvents: Constants.itemDelay
+        cues: {
+            use: {
+                //sound: 'SoundEffects/frostbite.mp3',
+                target: {
+                    name: 'Fireball',
+                    animation: {
+                        sheet: 'items/fireball_anim.png',
+                        width: 128,
+                        height: 128,
+                        steps: 9,
+                        iterations: 1
+                    }
+                }
+            }
+        }
     });
 }

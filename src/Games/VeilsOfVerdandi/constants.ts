@@ -11,7 +11,7 @@ export class Constants {
         'Magic Shield': 'The magic shield protecting you increases your defense against spells by +2.'
     };
 
-    static standardDelay = 1000;
+    static standardDelay = 0;
     
     static itemDelay = {
         attack: {

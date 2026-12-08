@@ -16,7 +16,7 @@ import {ICombatSetup} from './interfaces/combatSetup';
 import {IMap, IMapLocation, LocationMap} from './interfaces/map';
 import {IInterfaceTexts} from './interfaces/interfaceTexts';
 import {IAction} from './interfaces/action';
-import {CombatParticipant} from './interfaces/combatParticipant';
+import {IActor} from './interfaces/actor';
 import {IEffect} from './interfaces/effect';
 
 export type {
@@ -38,7 +38,7 @@ export type {
     IGame,
     ICombatSetup,
     IInterfaceTexts,
-    CombatParticipant,
+    IActor,
     IEffect
 }
 

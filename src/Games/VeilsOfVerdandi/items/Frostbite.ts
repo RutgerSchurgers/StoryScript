@@ -25,9 +25,19 @@ export function Frostbite() {
             game.logToCombatLog(`${character.name} casts Frostbite.`);
             game.logToCombatLog(`${character.name} does ${damage} damage to ${target.name}. ${target.name} is frozen!`);
         },
-        mediaEvents: {
+        cues: {
             use: {
-                sound: 'SoundEffects/frostbite.mp3'
+                sound: 'SoundEffects/frostbite.mp3',
+                target: {
+                    name: 'Frostbite',
+                    animation: {
+                        sheet: 'items/frostbite_anim.png',
+                        width: 128,
+                        height: 128,
+                        steps: 9,
+                        iterations: 1
+                    }
+                }
             }
         }
     });

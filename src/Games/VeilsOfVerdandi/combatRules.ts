@@ -4,7 +4,7 @@ import {equals, format, ICombatRules, TargetType} from "storyScript";
 import {check, descriptionSelector, getTopWeapon} from "./sharedFunctions";
 import {ICombatTurn} from "./interfaces/combatTurn";
 import {ClassType} from "./classType";
-import {CombatParticipant, ICombatSetup, IEffect, IEnemy, IGame, IGroupableItem, IItem} from "./types";
+import {IActor, ICombatSetup, IEffect, IEnemy, IGame, IGroupableItem, IItem} from "./types";
 import {Constants} from "./constants";
 import {MagicRing} from "./items/MagicRing";
 
@@ -79,11 +79,11 @@ export const combatRules = <ICombatRules>{
         }
 
         if (useBows(combatSetup)) {
-            filterWeapons(game, combatSetup, (s, c, i) => i.ranged);
+            filterWeapons(combatSetup, (s, c, i) => i.ranged);
             combatSetup.noActionText = 'No bow';
 
         } else {
-            filterWeapons(game, combatSetup, (s, c, i) => !s.enemyTargets.find(t => t[1].find(e => e === c)) || !i.ranged);
+            filterWeapons(combatSetup, (s, c, i) => !s.enemyTargets.find(t => t[1].find(e => e === c)) || !i.ranged);
         }
 
         combatSetup.roundHeader = combatSetup.round === 1 ? 'Archery round' : combatSetup.roundHeader;
@@ -166,9 +166,9 @@ function buildEffectArray(participant: IEnemy | Character): { name: string, desc
     return effects;
 }
 
-async function getOrderedParticipants(game: IGame, combatSetup: ICombatSetup): Promise<CombatParticipant[]> {
+async function getOrderedParticipants(game: IGame, combatSetup: ICombatSetup): Promise<IActor[]> {
     // First, determine the order of the round.
-    const enemyTurns = <CombatParticipant[]>[];
+    const enemyTurns = <IActor[]>[];
 
     combatSetup.enemies.forEach(e => {
         e.attacks.forEach((a, i) => {
@@ -177,7 +177,7 @@ async function getOrderedParticipants(game: IGame, combatSetup: ICombatSetup): P
     })
 
     const participants = combatSetup.characters.filter(c => c.currentHitpoints > 0).map(c => {
-        return <CombatParticipant>{participant: c, attack: undefined};
+        return <IActor>{participant: c, attack: undefined};
     }).concat(enemyTurns);
 
     participants.sort((a, b) => {
@@ -240,7 +240,8 @@ async function executeCharacterTurn(game: IGame, turn: ICombatTurn) {
 
     if (turn.item.use) {
         await turn.item.use(game, turn.character, turn.item, turn.target);
-        await game.commands.playMediaEffect('use', turn.item, turn.target);
+        await game.commands.cue('use', turn.item, turn.target);
+        //await game.commands.playMediaEffect('use', turn.item, turn.target);
 
         if (turn.item.recharge) {
             (<any>turn.item).recharging = turn.item.recharge;
@@ -264,7 +265,8 @@ async function executeCharacterTurn(game: IGame, turn: ICombatTurn) {
                 game.logToCombatLog(combatText + '.');
             }
 
-            await game.commands.playMediaEffect('attack', item);
+            await game.commands.cue('attack', item, turn.target);
+            //await game.commands.playMediaEffect('attack', item);
 
             if (totalDamage + (specialDamage?.extraDamage ?? 0) <= 0) {
                 await game.commands.playMediaEffect('miss', item);
@@ -302,7 +304,10 @@ async function executeEnemyTurn(game: IGame, combatSetup: ICombatSetup, enemy: I
     }
 
     game.logToCombatLog(`${enemy.name} attacks ${target.name}!`);
-    await game.commands.playMediaEffect('attack', enemy, target);
+
+    await game.commands.cue('attack', enemy, target);
+    //await game.commands.playMediaEffect('attack', enemy, target);
+    
     const enemyDamage = game.helpers.rollDice(enemyAttack.damage) + game.helpers.calculateBonus(enemy, 'damageBonus');
     let totalDamage = Math.max(0, enemyDamage - characterDefense);
 
@@ -343,7 +348,8 @@ async function checkCombatWin(game: IGame, combatSetup: ICombatSetup, turn: ICom
 
         combatSetup.filter(t => t.target === turn.target && t !== turn).forEach(t => t.target = undefined);
 
-        await game.commands.playMediaEffect('defeat', turn.target);
+        await game.commands.cue('defeat', turn.target);
+        //await game.commands.playMediaEffect('defeat', turn.target);
         game.logToCombatLog(`${turn.character.name} defeats ${turn.target.name}!`);
 
         if (!combatSetup.enemies.some(e => e.currentHitpoints > 0)) {
@@ -384,7 +390,7 @@ function useBows(combat: ICombatSetup): boolean {
     return useBows;
 }
 
-function filterWeapons(game: IGame, combatSetup: ICombatSetup, filter: (combatSetup: ICombatSetup, character: Character, item: IItem) => boolean): void {
+function filterWeapons(combatSetup: ICombatSetup, filter: (combatSetup: ICombatSetup, character: Character, item: IItem) => boolean): void {
     combatSetup.forEach(c => {
         c.itemsAvailable.forEach((i: any) => {
             if (i.id.indexOf('powerattack') > -1) {
@@ -411,7 +417,7 @@ function filterWeapons(game: IGame, combatSetup: ICombatSetup, filter: (combatSe
     });
 }
 
-function getCombatSpeed(entry: CombatParticipant, combatSetup: ICombatSetup): number {
+function getCombatSpeed(entry: IActor, combatSetup: ICombatSetup): number {
     let baseSpeed = entry.participant.frozen ? 3 : 0;
 
     if ((<any>entry.participant).type === 'enemy') {
