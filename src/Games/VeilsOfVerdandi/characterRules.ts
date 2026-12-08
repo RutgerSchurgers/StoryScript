@@ -95,7 +95,7 @@ export const characterRules = <ICharacterRules>{
         });
 
         character.class = characterClass;
-        character.portraitFileName = characterClass.picture;
+        character.picture = characterClass.picture;
         return character;
     },
 
