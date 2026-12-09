@@ -32,9 +32,7 @@ export function Fireball() {
                     name: 'Fireball',
                     animation: {
                         sheet: 'items/fireball_anim.png',
-                        width: 128,
-                        height: 128,
-                        steps: 9,
+                        dimensions: 128,
                         iterations: 1
                     }
                 }

@@ -6,7 +6,7 @@ export class Character implements ICharacter {
     name: string = '';
     picture?: string;
     hitpoints: number = 0;
-    currentHitpoints: number = 0;
+    currentHitpoints?: number = 0;
 
     class?: CharacterClass;
 

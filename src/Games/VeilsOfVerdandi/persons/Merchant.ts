@@ -21,7 +21,7 @@ export function Merchant() {
         ],
         trade: {
             name: 'Merchant\'s Inventory',
-            text: 'Whatever you need, friends, I can provide. Weapons and armour. Swords and bows of the highest quality.' +
+            description: 'Whatever you need, friends, I can provide. Weapons and armour. Swords and bows of the highest quality.' +
                 ' And magic items. Strange, mysterious items of such power as to be found nowhere else.' +
                 ' Oh, and I can teach you a skill or two, if you are of a certain profession.',
             ownItemsOnly: true,

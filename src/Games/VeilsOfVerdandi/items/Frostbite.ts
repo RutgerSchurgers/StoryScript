@@ -32,9 +32,7 @@ export function Frostbite() {
                     name: 'Frostbite',
                     animation: {
                         sheet: 'items/frostbite_anim.png',
-                        width: 128,
-                        height: 128,
-                        steps: 9,
+                        dimensions: 128,
                         iterations: 1
                     }
                 }

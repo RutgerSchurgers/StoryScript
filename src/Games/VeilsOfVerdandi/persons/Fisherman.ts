@@ -20,7 +20,7 @@ export function Fisherman() {
         ],
         trade: {
             name: 'Fisherman\'s Inventory',
-            text: 'I can see from here you boys need some training. Tell you what, hand me some gold and I will' +
+            description: 'I can see from here you boys need some training. Tell you what, hand me some gold and I will' +
                 'teach you one of the tricks I learned in the old days. Oh, and I might have some trinkets' +
                 'lying around too!',
             ownItemsOnly: true,

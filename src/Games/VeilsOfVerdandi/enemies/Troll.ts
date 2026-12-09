@@ -11,8 +11,7 @@ export function Troll() {
             attack: {
                 animation: {
                     sheet: 'enemies/troll_attack.png',
-                    height: 192,
-                    width: 192,
+                    dimensions: 192,
                     steps: 9,
                     iterations: 1
                 },

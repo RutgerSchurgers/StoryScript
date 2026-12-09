@@ -4,7 +4,7 @@ import {IItem} from './types';
 export class Character implements ICharacter {
     name: string = "";
     hitpoints: number = 20;
-    currentHitpoints: number = 20;
+    currentHitpoints?: number = 20;
     currency?: number = 0;
     score?: number = 0;
     scoreToNextLevel?: number = 0;
