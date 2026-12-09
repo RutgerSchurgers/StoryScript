@@ -1,5 +1,4 @@
 ﻿import {ICombinable} from './combinations/combinable';
-import {Sprite} from "./sprite";
 import {ICue} from "./cue";
 import {ICueTarget} from "./cueTarget";
 
@@ -8,8 +7,8 @@ import {ICueTarget} from "./cueTarget";
  */
 export interface IFeature extends ICombinable {
     /**
-     * The description of the feature. Used when features are added to locations
-     * at run-time.
+     * The description of the feature. For games using text-based features, this is shown when features 
+     * are added to locations at run-time.
      */
     description?: string;
 
