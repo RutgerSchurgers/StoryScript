@@ -136,7 +136,7 @@ export function buildEntities(definitions: IDefinitions): Record<string, Record<
 
             compiledEntity.id = actualId;
             _registeredIds.set(entityKey, compiledEntity.id);
-            parseDescriptionData(compiledEntity);
+            setupEntity(compiledEntity);
             registerEntity(compiledEntity);
         });
     });
@@ -366,15 +366,22 @@ function CreateObject<T>(entity: T, type: string, id?: string) {
 
     if (id) {
         compiledEntity.id = id;
-        parseDescriptionData(compiledEntity);
+        setupEntity(compiledEntity);
     }
 
     return <T><unknown>compiledEntity;
 }
 
-function parseDescriptionData(entity: any) {
+function setupEntity(entity: any) {
     if (entity.description) {
-        loadPictureFromDescription(entity, entity.description);
+        const parsedDescription = correctSources(parseHtmlDocumentFromString(entity.description).body);
+        const pictureElement = parsedDescription.getElementsByClassName('picture')[0];
+        const pictureSrc = pictureElement?.getAttribute('src');
+        entity.description = parsedDescription.innerHTML;
+        
+        if (pictureSrc) {
+            entity.picture = pictureSrc;
+        }
     }
 
     if (entity.type === 'location') {
@@ -384,36 +391,47 @@ function parseDescriptionData(entity: any) {
     }
 }
 
-function loadPictureFromDescription(entity: any, description: string): void {
-    const htmlDoc = parseHtmlDocumentFromString(description);
-    const pictureElement = htmlDoc.getElementsByClassName('picture')[0];
-    const pictureSrc = pictureElement?.getAttribute('src');
+const resourcesPrefix = 'resources/';
 
-    if (pictureSrc) {
-        entity.picture = pictureSrc;
-    }
+function correctSources(htmlDocument: HTMLElement): HTMLElement {
+    htmlDocument.querySelectorAll("[src]").forEach((el) => {
+        const src = el.getAttribute("src");
+        let isRelativeUrl = true;
+        
+        try {
+            new URL(src);
+            isRelativeUrl = false;
+        } catch {}
+        
+        if (isRelativeUrl && !src.startsWith(resourcesPrefix)) {
+            el.setAttribute("src", resourcesPrefix + src);
+        }
+    });
+    return htmlDocument;
 }
 
 function loadDescriptions(location: ICompiledLocation): void {
     location.descriptions = {};
     const nodes = getParsedDocument(DescriptionProperty, location.description);
+    
+    if (nodes) {
+        for (const element of nodes) {
+            const nameAttribute = element.attributes['name']?.nodeValue;
+            const name = nameAttribute || 'default';
 
-    for (const element of nodes) {
-        const nameAttribute = element.attributes['name']?.nodeValue;
-        const name = nameAttribute || 'default';
+            if (location.descriptions[name]) {
+                throw new Error('There is already a description with name ' + name + ' for location ' + location.id + '.');
+            }
 
-        if (location.descriptions[name]) {
-            throw new Error('There is already a description with name ' + name + ' for location ' + location.id + '.');
+            location.descriptions[name] = element.innerHTML;
         }
-
-        location.descriptions[name] = element.innerHTML;
     }
-
+    
     location.description = null;
 }
 
 function processVisualFeatures(location: ICompiledLocation): void {
-    const visualFeatureNode = getParsedDocument('visual-features', location.description)[0]
+    const visualFeatureNode = getParsedDocument('visual-features', location.description)?.[0];
 
     if (visualFeatureNode) {
         location.features ??= [];

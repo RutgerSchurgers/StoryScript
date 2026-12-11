@@ -3,15 +3,19 @@ import {IFeature, Sprite} from 'storyScript';
 import {storeToRefs} from "pinia";
 import {useMediaStore} from "ui/mediaStore";
 
-export function useSpriteAnimation(spriteRef: Ref<HTMLImageElement>, effectRef: Ref<HTMLImageElement>, feature: IFeature, isVisualFeature: boolean) {
+export function useSpriteAnimation(
+    spriteRef: Ref<HTMLImageElement>, 
+    effectRef: Ref<HTMLImageElement>, 
+    feature: IFeature, 
+    isVisualFeature: boolean,
+    onReady: (iteration: number) => void) {
     /**
      * This composable was build with the help of Claude Haiku 5.5. It was helpful in making a single <img /> element
      * work to display both a picture and an animation.
      */
     const store = useMediaStore();
-    const {scalingFactor} = storeToRefs(store);
-
-    let resizeTimer: ReturnType<typeof setTimeout> | undefined;
+    const {scalingFactor, scalingIteration} = storeToRefs(store);
+    
     let generation = 0;
     let spriteAnim: Animation | null = null;
     let effectAnim: Animation | null = null;
@@ -50,18 +54,30 @@ export function useSpriteAnimation(spriteRef: Ref<HTMLImageElement>, effectRef: 
     }
 
     const setElement = (el: HTMLImageElement, sprite: Sprite, loaded: HTMLImageElement, sheetWidth?: number, setCallBack?: (width: number, height: number) => void, finishCallback?: () => void) => {
-        const factor = isVisualFeature ? scalingFactor.value : 1;
-
         let spriteWidth: number, spriteHeight: number;
+        let factor = isVisualFeature ? scalingFactor.value : 1;
 
         if (sprite?.dimensions) {
             const dimensionArray = Array.isArray(sprite.dimensions);
             spriteWidth = dimensionArray ? sprite.dimensions[0] : sprite.dimensions;
             spriteHeight = dimensionArray ? sprite.dimensions[1] : sprite.dimensions;
         }
+        
+        const naturalWidth = spriteWidth ?? loaded.naturalWidth;
+        const naturalHeight = spriteHeight ?? loaded.naturalHeight;
 
-        const width = Math.round((spriteWidth ?? loaded.naturalWidth) * factor);
-        const height = Math.round((spriteHeight ?? loaded.naturalHeight) * factor);
+        if (!isVisualFeature) {
+            const container = el.closest('div.sprite-viewport')?.parentElement;
+            const maxWidth = container.clientWidth;
+            factor = Math.min(1, maxWidth / naturalWidth);
+        }
+        
+        const width = Math.round(naturalWidth * factor);
+        const height = Math.round(naturalHeight * factor);
+        
+        if (!el.dataset.dimensions) {
+            el.dataset.dimensions = `${naturalWidth},${naturalHeight}`;
+        }
 
         setCallBack?.(width, height);
 
@@ -98,7 +114,11 @@ export function useSpriteAnimation(spriteRef: Ref<HTMLImageElement>, effectRef: 
             };
         }
 
-        el.style.visibility = 'visible';
+        // Sprites that are used in visual features don't show themselves so their visibility can be controlled
+        // by the visual features. This is used to hide sprites when resizing.
+        if (!isVisualFeature) {
+            el.style.visibility = 'visible';
+        }
     }
 
     const apply = async () => {
@@ -176,18 +196,20 @@ export function useSpriteAnimation(spriteRef: Ref<HTMLImageElement>, effectRef: 
         await apply();
     }, {immediate: true});
 
-    watch(() => [feature?.currentEffect], async (newValue) => {
+    watch(() => [feature?.currentEffect], async () => {
         await applyEffect();
     }, {immediate: true});
 
     if (isVisualFeature) {
-        watch(scalingFactor, async () => {
-            clearTimeout(resizeTimer);
-            resizeTimer = setTimeout(apply, 150);
-        }, {immediate: true});
+        watch(scalingIteration, async (iteration) => {
+            await apply();
+            onReady?.(iteration);
+        });
     }
-
-    onMounted(apply);
+    
+    onMounted(async () => {
+        await apply();
+    });
 
     onBeforeUnmount(() => {
         generation++;
