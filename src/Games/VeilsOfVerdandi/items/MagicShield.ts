@@ -26,7 +26,15 @@ export function MagicShield() {
         },
         cues: {
             use: {
-                sound: 'SoundEffects/magic_shield.mp3'
+                sound: 'SoundEffects/magic_shield.mp3',
+                target: {
+                    name: 'Frostbite',
+                    animation: {
+                        sheet: 'items/magic_shield_anim.png',
+                        dimensions: 128,
+                        iterations: 1
+                    }
+                }
             }
         }
     });

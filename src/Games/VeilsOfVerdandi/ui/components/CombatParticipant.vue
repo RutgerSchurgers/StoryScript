@@ -1,6 +1,6 @@
 <template>
-  <div class="participant" :class="{ 'targeted': (<any>rules.combat).isTargeted(game, participant) !== '', 'single-column': !participant.picture }" :title="(<any>rules.combat).isTargeted(game, participant)">
-    <div>
+  <div class="participant" :class="{ 'targeted': (<any>rules.combat).isTargeted(game, participant) !== ''}" :title="(<any>rules.combat).isTargeted(game, participant)">
+    <div class="participant-data">
       <h4>{{ participant.name }}</h4>
       <p :class="healthClass">
         {{ texts.format(hitPointText, [participant.currentHitpoints?.toString(), participant.hitpoints.toString()]) }}
@@ -10,9 +10,8 @@
       </ul>
     </div>
     <div class="participant-image">
-    <sprite :feature="participant"></sprite>
+      <sprite :feature="participant" :on-ready="onReady"></sprite>
     </div>
-    <div class="clearfix"></div>
   </div>
 </template>
 <script lang="ts" setup>
@@ -27,6 +26,7 @@ const {texts, rules} = store.services;
 
 const {participant} = defineProps<{
   participant: IActor;
+  onReady?: (iteration: number) => void;
 }>();
 
 const healthClass = computed(() => participant.type ? 'enemy-health' : 'character-health');

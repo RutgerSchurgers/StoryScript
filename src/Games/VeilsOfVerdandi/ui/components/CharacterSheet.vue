@@ -16,7 +16,7 @@
 
       <div class="row">
         <div class="col-xxl-6">
-          <div class="portraitFrame">
+          <div class="portrait-frame">
             <sprite :feature="character" class="portrait"/>
           </div>
           <ul id="attributes-panel" class="list-unstyled">

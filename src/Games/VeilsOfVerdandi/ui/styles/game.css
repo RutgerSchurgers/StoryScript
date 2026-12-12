@@ -69,19 +69,13 @@ blockquote {
     margin: 0 15px 10px 0;
 }
 
-.portraitFrame {
+.portrait-frame {
     color:#0000FF;
     float: none;
 }
 
-.portraitFrame img {
+.portrait-frame img {
     max-width: 100%;
-}
-
-@media (max-width: 1400px) {
-    .portraitFrame { 
-        display: none;
-    }
 }
 
 .character-equipment .box-title, #character-backpack .box-title {
@@ -96,10 +90,6 @@ blockquote {
     border: none;
     padding: 0;
     margin: 15px 0 0 0;
-}
-
-#enemies li {
-    display: inline-block;
 }
 
 .time-editor, .currency-editor {
@@ -200,22 +190,6 @@ blockquote {
     font-size: 1.1rem;
 }
 
-.participant.single-column {
-    display: inline-block;
-    width: 100%;
-}
-
-.participant-data {
-    display: inline;
-    float: left;
-    vertical-align: middle;
-}
-
-.participant-image {
-    float: right;
-    margin-left: 20px;
-}
-
 .combatlog {
     margin-top: 0;
     padding-top: 5px;
@@ -237,4 +211,10 @@ blockquote {
 
 .world-info li {
     line-height: 30px;
+}
+
+@media (max-width: 1400px) {
+    .portrait-frame {
+        display: none;
+    }
 }
