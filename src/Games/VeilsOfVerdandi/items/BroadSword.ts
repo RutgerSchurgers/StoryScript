@@ -15,6 +15,14 @@ export function BroadSword() {
         attackText: '{0} swings the Broad Sword',
         itemClass: [ClassType.Warrior],
         targetType: TargetType.Enemy,
-        cues: Constants.itemDelay
+        cues: {
+            attack: {
+                target: {
+                    name: 'Broad sword',
+                    image: 'items/broadsword.png',
+                },
+                sound: 'SoundEffects/long_sword.mp3'
+            }
+        }
     });
 }

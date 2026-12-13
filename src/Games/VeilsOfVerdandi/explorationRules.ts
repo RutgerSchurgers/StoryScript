@@ -112,7 +112,7 @@ let idleTimeOut: ReturnType<typeof setTimeout> | undefined = null;
 
 function setIdleTimeout(game: IGame) {
     clearTimeout(idleTimeOut);
-    const timeout = Math.round((Math.random() * (15) + 5) * 1000);
+    const timeout = Math.round((Math.random() * 5 + 3) * 1000);
 
     idleTimeOut = setTimeout(() => {
         game.currentLocation.persons

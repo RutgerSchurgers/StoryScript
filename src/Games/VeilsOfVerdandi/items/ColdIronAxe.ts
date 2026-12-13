@@ -18,6 +18,14 @@ export function ColdIronAxe() {
         attackText: '{0} swings the Cold Iron Axe',
         itemClass: ClassType.Warrior,
         targetType: TargetType.Enemy,
-        cues: Constants.itemDelay
+        cues: {
+            attack: {
+                target: {
+                    name: 'Cold Iron Axe',
+                    image: 'items/coldironaxe.png',
+                },
+                sound: 'SoundEffects/long_sword.mp3'
+            }
+        }
     });
 }

@@ -15,6 +15,14 @@ export function ShortBow() {
         ranged: true,
         attackText: '{0} shoots the Short Bow',
         itemClass: [ClassType.Rogue],
-        cues: Constants.itemDelay
+        cues: {
+            attack: {
+                target: {
+                    name: 'Short Bow',
+                    image: 'items/shortbow.png',
+                },
+                delay: 1000
+            }
+        }
     });
 }

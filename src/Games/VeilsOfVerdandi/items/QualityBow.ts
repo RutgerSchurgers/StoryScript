@@ -15,6 +15,14 @@ export function QualityBow() {
         ranged: true,
         attackText: '{0} shoots the Quality Bow',
         itemClass: [ClassType.Rogue],
-        cues: Constants.itemDelay
+        cues: {
+            attack: {
+                target: {
+                    name: 'Quality Bow',
+                    image: 'items/qualitybow.png',
+                },
+                delay: 1000
+            }
+        }
     });
 }

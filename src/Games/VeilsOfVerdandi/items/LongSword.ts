@@ -16,6 +16,10 @@ export function LongSword() {
         itemClass: ClassType.Warrior,
         cues: {
             attack: {
+                target: {
+                    name: 'Long Sword',
+                    image: 'items/longsword.png',
+                },
                 sound: 'SoundEffects/long_sword.mp3'
             }
         }

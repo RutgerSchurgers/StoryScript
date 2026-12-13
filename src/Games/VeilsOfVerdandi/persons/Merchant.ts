@@ -19,6 +19,15 @@ export function Merchant() {
             RoundShield(),
             Dodge2()
         ],
+        cues: {
+            idle: {
+                animation: {
+                    sheet: 'persons/merchant_anim.png',
+                    dimensions: 192,
+                    iterations: 1
+                }
+            }
+        },
         trade: {
             name: 'Merchant\'s Inventory',
             description: 'Whatever you need, friends, I can provide. Weapons and armour. Swords and bows of the highest quality.' +

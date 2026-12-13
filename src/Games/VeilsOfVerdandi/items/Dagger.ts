@@ -20,6 +20,14 @@ export function Dagger() {
         groupName: 'Double Daggers',
         groupTypes: [SilverDagger],
         maxSize: 2,
-        cues: Constants.itemDelay
+        cues: {
+            attack: {
+                target: {
+                    name: 'Dagger',
+                    image: 'items/dagger.png',
+                },
+                sound: 'SoundEffects/long_sword.mp3'
+            }
+        }
     });
 }

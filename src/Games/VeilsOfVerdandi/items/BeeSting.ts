@@ -22,6 +22,14 @@ export function BeeSting() {
         attackText: '{0} swings Bee\'s Sting',
         itemClass: ClassType.Warrior,
         targetType: TargetType.Enemy,
-        cues: Constants.itemDelay
+        cues: {
+            attack: {
+                target: {
+                    name: 'Bee Sting',
+                    image: 'items/beesting.png',
+                },
+                sound: 'SoundEffects/long_sword.mp3'
+            }
+        }
     });
 }

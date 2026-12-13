@@ -15,6 +15,14 @@ export function Cutlass() {
         attackText: '{0} swings the Cutlass',
         itemClass: [ClassType.Warrior, ClassType.Rogue],
         targetType: TargetType.Enemy,
-        cues: Constants.itemDelay
+        cues: {
+            attack: {
+                target: {
+                    name: 'Cutlass',
+                    image: 'items/cutlass.png',
+                },
+                sound: 'SoundEffects/long_sword.mp3'
+            }
+        }
     });
 }

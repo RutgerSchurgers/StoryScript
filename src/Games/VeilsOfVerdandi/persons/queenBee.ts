@@ -18,6 +18,15 @@ export function QueenBee() {
         },
         quests: [
             FlowerForTheQueen()
-        ]
+        ],
+        cues: {
+            idle: {
+                animation: {
+                    sheet: 'persons/queenbee_anim.png',
+                    dimensions: 192,
+                    iterations: 1
+                }
+            }
+        },
     });
 }
