@@ -17,12 +17,22 @@ export function Wolf() {
             ],
         }],
         cues: {
-            'attack': {
+            attack: {
+                animation: {
+                    sheet: 'enemies/wolf_attack.png',
+                    dimensions: 192,
+                    iterations: 1
+                },
                 sound: 'SoundEffects/wolf_attack.mp3'
             },
-            'defeat': {
+            defeat: {
+                animation: {
+                    sheet: 'enemies/wolf_defeat.png',
+                    dimensions: 192,
+                    iterations: 1
+                },
                 sound: 'SoundEffects/wolf_defeat.mp3',
-                image: 'enemies/wolf_defeated.png'
+                imageAfter: 'enemies/wolf_defeated.png'
             }
         },
         activeDay: true

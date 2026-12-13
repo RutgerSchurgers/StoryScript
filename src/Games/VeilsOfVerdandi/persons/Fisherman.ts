@@ -18,6 +18,15 @@ export function Fisherman() {
             Cutlass(),
             PowerAttack2()
         ],
+        cues: {
+            idle: {
+                animation: {
+                    sheet: 'persons/fisherman_anim.png',
+                    dimensions: 192,
+                    iterations: 1
+                }
+            }
+        },
         trade: {
             name: 'Fisherman\'s Inventory',
             description: 'I can see from here you boys need some training. Tell you what, hand me some gold and I will' +

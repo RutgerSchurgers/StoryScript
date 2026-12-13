@@ -36,7 +36,7 @@ textarea {
 }
 
 .modal-dialog {
-    max-width: 60%;
+    max-width: 70%;
 }
 
 .name-input {
@@ -98,6 +98,10 @@ blockquote {
 
 .time-editor select, .currency-editor input {
     max-width: 80px;
+}
+
+.enemy-row, .character-row, .fight-row {
+    margin-top: 0;
 }
 
 .enemy-health {
@@ -193,7 +197,7 @@ blockquote {
 .combatlog {
     margin-top: 0;
     padding-top: 5px;
-    max-height: 250px;
+    max-height: 150px;
 }
 
 .combatlog legend {
@@ -213,8 +217,14 @@ blockquote {
     line-height: 30px;
 }
 
+@media (max-width: 1600px) {
+    .modal-dialog {
+        max-width: 80%;
+    }
+}
+
 @media (max-width: 1400px) {
-    .portrait-frame {
-        display: none;
+    .modal-dialog {
+        max-width: 90%;
     }
 }

@@ -108,6 +108,22 @@ export const hotSpotProperties = <ILocation>{
         }]]
 };
 
+let idleTimeOut: ReturnType<typeof setTimeout> | undefined = null;
+
+function setIdleTimeout(game: IGame) {
+    clearTimeout(idleTimeOut);
+    const timeout = Math.round((Math.random() * (15) + 5) * 1000);
+
+    idleTimeOut = setTimeout(() => {
+        game.currentLocation.persons
+            .filter(p => !p.inactive)
+            .forEach(p => {
+                game.commands.cue('idle', p);
+                setIdleTimeout(game);
+            });
+    }, timeout);
+}
+
 export const explorationRules = <IExplorationRules>{
     enterLocation: (game: IGame, location: ICompiledLocation, previousLocationId?: string, travel?: boolean): void => {
         if (!location) {
@@ -138,12 +154,19 @@ export const explorationRules = <IExplorationRules>{
         }
 
         game.currentLocation.descriptionSelector = descriptionSelector;
+
+        if (game.currentLocation.persons.filter(p => !p.inactive).length > 0) {
+            setIdleTimeout(game);
+        }
     },
 
     leaveLocation: (game: IGame, location: ICompiledLocation, newLocationId: string) => {
         if (!location) {
             return;
         }
+
+        clearTimeout(idleTimeOut);
+        idleTimeOut = null;
 
         const character = game.party.characters.get(c => c.items.get(SmallBoat)) || game.activeCharacter;
         const boat = character?.items.get(SmallBoat) || location.items.get(SmallBoat);
