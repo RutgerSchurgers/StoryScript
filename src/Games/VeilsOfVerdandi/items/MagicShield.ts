@@ -30,7 +30,7 @@ export function MagicShield() {
                 target: {
                     name: 'Frostbite',
                     animation: {
-                        sheet: 'items/magic_shield_anim.png',
+                        sheet: 'items/magicshield_anim.png',
                         dimensions: 128,
                         iterations: 1
                     }

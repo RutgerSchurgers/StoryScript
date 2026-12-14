@@ -25,6 +25,18 @@ export function ForceField() {
             game.logToCombatLog(`${character.name} casts Force Field on ${target.name}.`);
             target.defenseBonus = 1;
         },
-        cues: Constants.itemDelay
+        cues: {
+            use: {
+                sound: 'SoundEffects/magic_shield.mp3',
+                target: {
+                    name: 'Force Field',
+                    animation: {
+                        sheet: 'items/forcefield_anim.png',
+                        dimensions: 128,
+                        iterations: 1
+                    }
+                }
+            }
+        }
     });
 }
