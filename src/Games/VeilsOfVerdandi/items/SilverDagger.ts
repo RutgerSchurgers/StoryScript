@@ -30,7 +30,7 @@ export function SilverDagger() {
                     name: 'Silver Dagger',
                     image: 'items/silverdagger.png',
                 },
-                sound: 'soundeffects/long_sword.mp3'
+                sound: 'soundeffects/longsword.mp3'
             }
         }
     });

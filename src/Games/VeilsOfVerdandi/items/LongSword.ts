@@ -20,7 +20,7 @@ export function LongSword() {
                     name: 'Long Sword',
                     image: 'items/longsword.png',
                 },
-                sound: 'soundeffects/long_sword.mp3'
+                sound: 'soundeffects/longsword.mp3'
             }
         }
     });

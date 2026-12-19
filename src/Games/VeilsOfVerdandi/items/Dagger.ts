@@ -26,7 +26,7 @@ export function Dagger() {
                     name: 'Dagger',
                     image: 'items/dagger.png',
                 },
-                sound: 'soundeffects/long_sword.mp3'
+                sound: 'soundeffects/longsword.mp3'
             }
         }
     });

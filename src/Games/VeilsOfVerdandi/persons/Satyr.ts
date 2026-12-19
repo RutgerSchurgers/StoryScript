@@ -1,15 +1,15 @@
-import { IGame, Enemy } from '../types';
+import { Person } from '../types';
 import description from './Satyr.html?raw';
 import {ClassType} from "../classType";
-import {Constants} from "src/Games/VeilsOfVerdandi/constants";
 
 export function Satyr() {
-	return Enemy({
+	return Person({
 		name: 'Satyr',
 		description: description,
 		hitpoints: 15,
 		defence: 3,
 		currency: 10,
+		canAttack: false,
 		attacks: [
 			{
 				damage: '1d4+1',
@@ -21,7 +21,7 @@ export function Satyr() {
 			}
 		],
 		cues: {
-			stop: {
+			stopped: {
 				animation: {
 					sheet: 'enemies/satyr_stopped.png',
 					dimensions: 192,

@@ -2,7 +2,7 @@
 import description from './Treestump.html?raw';
 import {backToForestText} from "../../explorationRules";
 import {CentralForest} from "./CentralForest";
-import {Satyr} from "../../enemies/Satyr";
+import {Satyr} from "../../persons/Satyr";
 import {check, locationComplete} from "../../sharedFunctions";
 import {ActionStatus} from "storyScript";
 
@@ -16,6 +16,9 @@ export function Treestump() {
                 target: CentralForest,
                 inactive: true
             },
+        ],
+        persons: [
+           Satyr() 
         ],
         actions: [
             ['Listen', {
@@ -32,6 +35,7 @@ export function Treestump() {
                         game.currentLocation.descriptionSelector = 'failresistmusic';
                         game.party.currency = Math.floor(game.party.currency / 2);
                         game.currentLocation.actions.delete('intercept');
+                        game.currentLocation.persons.delete(game.currentLocation.persons[0]);
                         game.currentLocation.destinations.map(d => d.inactive = false);
                     }
                 },
@@ -39,15 +43,16 @@ export function Treestump() {
             }],
             ['Intercept', {
                 text: 'Intercept the strange man',
-                execute: (game: IGame) => {
+                execute: async (game: IGame) => {
                     let interceptCheckSucceeded = check(game, 4);
 
                     if (interceptCheckSucceeded) {
                         game.currentLocation.descriptionSelector = 'intercept';
-                        const satyr = Satyr();
-                        game.currentLocation.enemies.add(satyr);
-                        game.commands.cue('stopped', satyr)
+                        const satyr = game.currentLocation.persons[0];
+                        await game.commands.cue('stopped', satyr);
+                        game.commands.attackPerson(satyr, game.currentLocation);
                     } else {
+                        game.currentLocation.persons.delete(game.currentLocation.persons[0]);
                         game.currentLocation.descriptionSelector = 'failintercept';
                     }
 
