@@ -1,0 +1,7 @@
+.combat-list {
+    display: flex;
+}
+
+.participant-image {
+    display: none;
+}

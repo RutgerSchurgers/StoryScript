@@ -131,6 +131,10 @@ blockquote {
     margin-bottom: 5px;
 }
 
+.participant-data {
+    width: 50%;
+}
+
 .participant.targeted {
     border: 2px solid red;
 }
