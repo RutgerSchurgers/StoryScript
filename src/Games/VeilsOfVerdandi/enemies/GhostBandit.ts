@@ -23,7 +23,16 @@ export function GhostBandit() {
                 ]
             }  
         ],
-        cues: Constants.enemyDelay,
+        cues: {
+            attack: {
+                animation: {
+                    sheet: 'enemies/ghostbandit_attack.png',
+                    dimensions: 192,
+                    iterations: 1
+                },
+                sound: 'soundeffects/spectre_attack.mp3'
+            }
+        },
 		activeNight: true
 	});
 }

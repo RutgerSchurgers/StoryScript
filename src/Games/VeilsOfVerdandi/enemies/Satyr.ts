@@ -20,6 +20,23 @@ export function Satyr() {
 				],
 			}
 		],
-		cues: Constants.enemyDelay
+		cues: {
+			stop: {
+				animation: {
+					sheet: 'enemies/satyr_stopped.png',
+					dimensions: 192,
+					iterations: 1
+				},
+				imageAfter: 'enemies/satyr_angry.png'
+			},
+			attack: {
+				animation: {
+					sheet: 'enemies/satyr_attack.png',
+					dimensions: 192,
+					iterations: 1
+				},
+				sound: ''
+			}
+		},
 	});
 }

@@ -38,6 +38,15 @@ export function Enchantress() {
                 game.currentLocation.descriptionSelector = 'after';
             });
         },
-        cues: Constants.enemyDelay
+        cues: {
+            attack: {
+                animation: {
+                    sheet: 'enemies/enchantress_attack.png',
+                    dimensions: 192,
+                    iterations: 1
+                },
+                sound: ''
+            }
+        }
     });
 }

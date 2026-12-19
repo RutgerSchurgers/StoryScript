@@ -20,17 +20,13 @@ export function Bandit() {
             }
         ],
         cues: {
-            'attack': {
+            attack: {
                 animation: {
                     sheet: 'enemies/bandit_attack.png',
                     dimensions: 192,
-                    steps: 13,
                     iterations: 1
                 },
-                sound: 'SoundEffects/bandit_attack.mp3'
-            },
-            'defeat': {
-                sound: 'SoundEffects/bandit_defeat.mp3'
+                sound: ''
             }
         },
         activeDay: true

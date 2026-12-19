@@ -44,7 +44,9 @@ export function Treestump() {
 
                     if (interceptCheckSucceeded) {
                         game.currentLocation.descriptionSelector = 'intercept';
-                        game.currentLocation.enemies.add(Satyr);
+                        const satyr = Satyr();
+                        game.currentLocation.enemies.add(satyr);
+                        game.commands.cue('stopped', satyr)
                     } else {
                         game.currentLocation.descriptionSelector = 'failintercept';
                     }

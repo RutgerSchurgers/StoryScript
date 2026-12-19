@@ -20,11 +20,13 @@ export function Brownbear() {
             }
         ],
         cues: {
-            'attack': {
-                sound: 'SoundEffects/bear_attack.mp3'
-            },
-            'defeat': {
-                sound: 'SoundEffects/bear_defeat.mp3'
+            attack: {
+                animation: {
+                    sheet: 'enemies/bear_attack.png',
+                    dimensions: 192,
+                    iterations: 1
+                },
+                sound: 'soundeffects/bear_attack.mp3'
             }
         },
         activeDay: true

@@ -27,7 +27,7 @@ export function Fireball() {
         },
         cues: {
             use: {
-                //sound: 'SoundEffects/frostbite.mp3',
+                //sound: 'soundeffects/frostbite.mp3',
                 target: {
                     name: 'Fireball',
                     animation: {

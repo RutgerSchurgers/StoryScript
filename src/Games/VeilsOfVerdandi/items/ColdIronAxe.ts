@@ -24,7 +24,7 @@ export function ColdIronAxe() {
                     name: 'Cold Iron Axe',
                     image: 'items/coldironaxe.png',
                 },
-                sound: 'SoundEffects/long_sword.mp3'
+                sound: 'soundeffects/longsword.mp3'
             }
         }
     });

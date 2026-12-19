@@ -21,7 +21,7 @@ export function Cutlass() {
                     name: 'Cutlass',
                     image: 'items/cutlass.png',
                 },
-                sound: 'SoundEffects/long_sword.mp3'
+                sound: 'soundeffects/longsword.mp3'
             }
         }
     });

@@ -23,7 +23,7 @@ export function Wolf() {
                     dimensions: 192,
                     iterations: 1
                 },
-                sound: 'SoundEffects/wolf_attack.mp3'
+                sound: 'soundeffects/wolf_attack.mp3'
             },
             defeat: {
                 animation: {
@@ -31,7 +31,7 @@ export function Wolf() {
                     dimensions: 192,
                     iterations: 1
                 },
-                sound: 'SoundEffects/wolf_defeat.mp3',
+                sound: 'soundeffects/wolf_defeat.mp3',
                 imageAfter: 'enemies/wolf_defeated.png'
             }
         },

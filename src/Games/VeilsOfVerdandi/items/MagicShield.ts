@@ -26,7 +26,7 @@ export function MagicShield() {
         },
         cues: {
             use: {
-                sound: 'SoundEffects/magic_shield.mp3',
+                sound: 'soundeffects/magicshield.mp3',
                 target: {
                     name: 'Frostbite',
                     animation: {

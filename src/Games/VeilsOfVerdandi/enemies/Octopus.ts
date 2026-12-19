@@ -33,11 +33,20 @@ export function Octopus() {
                     [ClassType.Rogue, [5, 6]]]
             }
         ],
-        cues: Constants.enemyDelay,
         activeDay: false,
         activeNight: false,
         onDefeat: (game: IGame) => {
             game.currentLocation.actions.clear();
+        },
+        cues: {
+            attack: {
+                animation: {
+                    sheet: 'enemies/octopus_attack.png',
+                    dimensions: 192,
+                    iterations: 1
+                },
+                sound: ''
+            }
         }
     });
 }

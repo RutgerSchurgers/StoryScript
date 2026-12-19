@@ -12,14 +12,9 @@ export function Troll() {
                 animation: {
                     sheet: 'enemies/troll_attack.png',
                     dimensions: 192,
-                    steps: 9,
                     iterations: 1
                 },
-                sound: 'SoundEffects/bear_attack.mp3'
-            },
-            defeat: {
-                sound: 'SoundEffects/bear_defeat.mp3',
-                image: 'enemies/troll_defeated.png'
+                sound: 'soundeffects/bear_attack.mp3'
             }
         },
         hitpoints: 35,

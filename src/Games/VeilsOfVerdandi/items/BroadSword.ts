@@ -21,7 +21,7 @@ export function BroadSword() {
                     name: 'Broad sword',
                     image: 'items/broadsword.png',
                 },
-                sound: 'SoundEffects/long_sword.mp3'
+                sound: 'soundeffects/longsword.mp3'
             }
         }
     });

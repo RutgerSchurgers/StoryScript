@@ -20,6 +20,15 @@ export function Brennus() {
                     [ClassType.Wizard, [5, 6]]]
             }
         ],
-        cues: Constants.enemyDelay
+        cues: {
+            attack: {
+                animation: {
+                    sheet: 'enemies/brennus_attack.png',
+                    dimensions: 192,
+                    iterations: 1
+                },
+                sound: ''
+            }
+        }
     });
 }

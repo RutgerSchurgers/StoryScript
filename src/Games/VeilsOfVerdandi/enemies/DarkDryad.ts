@@ -23,14 +23,13 @@ export function DarkDryad() {
             }
         ],
         cues: {
-            'attack': {
-                sound: 'SoundEffects/dark_dryad_attack.mp3'
-            },
-            'special': {
-                sound: 'SoundEffects/frostbite.mp3'
-            },
-            'defeat': {
-                sound: 'SoundEffects/dark_dryad_defeat.mp3'
+            attack: {
+                animation: {
+                    sheet: 'enemies/bear_attack.png',
+                    dimensions: 192,
+                    iterations: 1
+                },
+                sound: 'soundeffects/darkdryad_attack.mp3'
             }
         },
     });
