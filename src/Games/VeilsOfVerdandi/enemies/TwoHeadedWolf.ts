@@ -36,7 +36,16 @@ export function Twoheadedwolf() {
                 game.playState = null;
             }
         },
-        cues: Constants.enemyDelay
+        cues: {
+            attack: {
+                animation: {
+                    sheet: 'enemies/twoheadedwolf_attack.png',
+                    dimensions: 192,
+                    iterations: 1
+                },
+                sound: ''
+            }
+        },
     });
 }
 

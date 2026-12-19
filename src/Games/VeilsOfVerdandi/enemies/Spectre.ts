@@ -23,14 +23,13 @@ export function Spectre() {
             }
         ],
         cues: {
-            'attack': {
+            attack: {
+                animation: {
+                    sheet: 'enemies/spectre_attack.png',
+                    dimensions: 192,
+                    iterations: 1
+                },
                 sound: 'soundeffects/spectre_attack.mp3'
-            },
-            'special': {
-                sound: 'soundeffects/fright.mp3'
-            },
-            'defeat': {
-                sound: 'soundeffects/dark_dryad_defeat.mp3'
             }
         },
         activeNight: true
