@@ -25,7 +25,7 @@ export function DarkDryad() {
         cues: {
             attack: {
                 animation: {
-                    sheet: 'enemies/bear_attack.png',
+                    sheet: 'enemies/darkdryad_attack.png',
                     dimensions: 192,
                     iterations: 1
                 },

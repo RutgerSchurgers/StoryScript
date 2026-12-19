@@ -24,15 +24,6 @@ export function Wolf() {
                     iterations: 1
                 },
                 sound: 'soundeffects/wolf_attack.mp3'
-            },
-            defeat: {
-                animation: {
-                    sheet: 'enemies/wolf_defeat.png',
-                    dimensions: 192,
-                    iterations: 1
-                },
-                sound: 'soundeffects/wolf_defeat.mp3',
-                imageAfter: 'enemies/wolf_defeated.png'
             }
         },
         activeDay: true

@@ -10,6 +10,7 @@ export function Satyr() {
 		defence: 3,
 		currency: 10,
 		canAttack: false,
+		activeDay: true,
 		attacks: [
 			{
 				damage: '1d4+1',

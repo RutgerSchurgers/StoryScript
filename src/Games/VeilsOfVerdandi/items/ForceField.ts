@@ -27,7 +27,7 @@ export function ForceField() {
         },
         cues: {
             use: {
-                sound: 'soundeffects/magic_shield.mp3',
+                sound: 'soundeffects/magicshield.mp3',
                 target: {
                     name: 'Force Field',
                     animation: {
